@@ -1,0 +1,24 @@
+services:
+  dockge:
+    image: louislam/dockge:1.5.0
+    container_name: dockge
+    restart: unless-stopped
+    ports:
+      - "5001:5001"
+    environment:
+      DOCKGE_STACKS_DIR: /home/USER/lab/stacks
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - ./data:/app/data
+      - /home/USER/lab/stacks:/home/USER/lab/stacks
+    labels:
+      homepage.group: "Infrastructure"
+      homepage.name: "Dockge"
+      homepage.icon: "dockge.png"
+      homepage.href: "https://homelab.your-tailnet.ts.net:8445"
+      homepage.description: "Docker stacks"
+      homepage.weight: "10"
+    networks: [lab]
+networks:
+  lab:
+    external: true

@@ -1,0 +1,24 @@
+services:
+  kavita:
+    image: jvmilazz0/kavita:0.9.1
+    container_name: kavita
+    restart: unless-stopped
+    ports:
+      - "5000:5000"
+    environment:
+      TZ: "Asia/Phnom_Penh"
+    volumes:
+      - ./config:/kavita/config
+      - /home/USER/media/manhwa:/manhwa:ro
+      - /home/USER/media/books:/books:ro
+    labels:
+      homepage.group: "Apps"
+      homepage.name: "Manhwa"
+      homepage.icon: "kavita.png"
+      homepage.href: "https://homelab.your-tailnet.ts.net:8449"
+      homepage.description: "Manhwa reader · Kavita"
+      homepage.weight: "40"
+    networks: [lab]
+networks:
+  lab:
+    external: true

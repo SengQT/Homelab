@@ -1,0 +1,7 @@
+.env
+**/data/
+**/config/
+**/cache/
+**/lib/
+setup-uri.txt
+*.log

@@ -1,0 +1,18 @@
+services:
+  homepage:
+    image: ghcr.io/gethomepage/homepage:v2.8.0
+    container_name: homepage
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      HOMEPAGE_ALLOWED_HOSTS: home.lab,homepage:3000,homelab.your-tailnet.ts.net,192.168.1.10,192.168.1.10:3000,100.x.y.z,100.x.y.z:3000
+      PUID: 1000
+      PGID: 966
+    volumes:
+      - ./config:/app/config
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+    networks: [lab]
+networks:
+  lab:
+    external: true

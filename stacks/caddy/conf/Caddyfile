@@ -1,0 +1,18 @@
+# Home network: plain HTTP on *.lab names (needs the device to use AdGuard 192.168.1.10 for DNS).
+# Over Tailscale use the HTTPS names instead: https://homelab.your-tailnet.ts.net (:8443/:8444/:8445)
+http://home.lab {
+	reverse_proxy homepage:3000
+}
+http://status.lab {
+	reverse_proxy uptime-kuma:3001
+}
+http://docker.lab {
+	reverse_proxy dockge:5001
+}
+http://diary.lab {
+	reverse_proxy memos:5230
+}
+# Visiting the bare IP opens the dashboard
+:80 {
+	reverse_proxy homepage:3000
+}

@@ -1,0 +1,21 @@
+services:
+  caddy:
+    image: caddy:2.11.8
+    container_name: caddy
+    restart: unless-stopped
+    ports:
+      - "80:80"
+    volumes:
+      - ./conf:/etc/caddy
+      - ./data:/data
+      - ./config:/config
+    labels:
+      homepage.group: "Infrastructure"
+      homepage.name: "Caddy"
+      homepage.icon: "caddy.png"
+      homepage.description: "Reverse proxy · *.lab names"
+      homepage.weight: "30"
+    networks: [lab]
+networks:
+  lab:
+    external: true

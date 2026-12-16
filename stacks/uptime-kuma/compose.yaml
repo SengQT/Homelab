@@ -1,0 +1,20 @@
+services:
+  uptime-kuma:
+    image: louislam/uptime-kuma:2.5.10
+    container_name: uptime-kuma
+    restart: unless-stopped
+    ports:
+      - "3001:3001"
+    volumes:
+      - ./data:/app/data
+    labels:
+      homepage.group: "Infrastructure"
+      homepage.name: "Uptime Kuma"
+      homepage.icon: "uptime-kuma.png"
+      homepage.href: "https://homelab.your-tailnet.ts.net:8444"
+      homepage.description: "Uptime monitoring"
+      homepage.weight: "20"
+    networks: [lab]
+networks:
+  lab:
+    external: true

@@ -1,0 +1,23 @@
+services:
+  ntfy:
+    image: binwiederhier/ntfy:v2.37.2
+    container_name: ntfy
+    restart: unless-stopped
+    command: serve
+    ports:
+      - "2586:80"
+    volumes:
+      - ./conf:/etc/ntfy
+      - ./cache:/var/cache/ntfy
+      - ./lib:/var/lib/ntfy
+    labels:
+      homepage.group: "Apps"
+      homepage.name: "Notifications"
+      homepage.icon: "ntfy.png"
+      homepage.href: "https://homelab.your-tailnet.ts.net:8447"
+      homepage.description: "Push alerts · ntfy"
+      homepage.weight: "20"
+    networks: [lab]
+networks:
+  lab:
+    external: true

@@ -1,0 +1,25 @@
+services:
+  downloader:
+    build: .
+    image: lab/downloader:local
+    container_name: downloader
+    restart: unless-stopped
+    user: "1000:1000"
+    network_mode: host        # Kavita on 127.0.0.1:5000 + ntfy over Tailscale, same as the host scripts
+    pid: host                 # sees song/manhwa runs started from the terminal too (progress, no clashes)
+    extra_hosts:
+      - "homelab.your-tailnet.ts.net:100.x.y.z"   # Tailscale name for ntfy (MagicDNS is not in the container)
+    environment:
+      HOME: /home/USER
+      PATH: /home/USER/.local/bin:/usr/local/bin:/usr/bin
+      PORT: "5050"
+      TZ: Asia/Phnom_Penh
+    volumes:
+      - /home/USER:/home/USER   # runs your own scripts on your own files (~/.local/bin, ~/media, logs)
+    labels:
+      homepage.group: "Apps"
+      homepage.name: "Downloader"
+      homepage.icon: "mdi-download-circle"
+      homepage.href: "https://homelab.your-tailnet.ts.net:8450"
+      homepage.description: "Add songs & manhwa from a link"
+      homepage.weight: "50"

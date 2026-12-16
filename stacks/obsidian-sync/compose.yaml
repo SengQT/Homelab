@@ -1,0 +1,22 @@
+services:
+  couchdb:
+    image: couchdb:3.5.3
+    container_name: obsidian-sync
+    restart: unless-stopped
+    ports:
+      - "5984:5984"
+    env_file: .env                      # COUCHDB_USER / COUCHDB_PASSWORD
+    volumes:
+      - ./data:/opt/couchdb/data
+      - ./etc:/opt/couchdb/etc/local.d  # livesync.ini = settings the Self-hosted LiveSync plugin needs
+    labels:
+      homepage.group: "Apps"
+      homepage.name: "Obsidian Sync"
+      homepage.icon: "obsidian.png"
+      homepage.href: "https://homelab.your-tailnet.ts.net:8451/_utils"
+      homepage.description: "Notes sync for Obsidian · CouchDB + LiveSync"
+      homepage.weight: "50"
+    networks: [lab]
+networks:
+  lab:
+    external: true

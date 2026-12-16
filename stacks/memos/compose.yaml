@@ -1,0 +1,20 @@
+services:
+  memos:
+    image: neosmemo/memos:26.11.0
+    container_name: memos
+    restart: unless-stopped
+    ports:
+      - "5230:5230"
+    volumes:
+      - ./data:/var/opt/memos
+    labels:
+      homepage.group: "Apps"
+      homepage.name: "Diary"
+      homepage.icon: "memos.png"
+      homepage.href: "https://homelab.your-tailnet.ts.net:8446"
+      homepage.description: "Journal & notes · Memos"
+      homepage.weight: "10"
+    networks: [lab]
+networks:
+  lab:
+    external: true
